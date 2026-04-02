@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Uber Customer Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Designed by Kaviyasri N </h2>
+    <h1>🚖 KAA-YA RIDES</h1>
+
+    <!-- Form -->
+    <form action="/insert" method="POST" class="form">
+        <input type="text" name="name" placeholder="Name" required>
+        <input type="text" name="mobile" placeholder="Mobile" required>
+        <input type="number" name="amount" placeholder="Amount" required>
+        <input type="text" name="location" placeholder="Location" required>
+        <button type="submit">Add Customer</button>
+    </form>
+
+    <!-- Table -->
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Mobile</th>
+            <th>Amount</th>
+            <th>Location</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for row in customers %}
+        <tr>
+            <form action="/update" method="POST">
+                <td><input type="text" name="name" value="{{ row[0] }}"></td>
+                <td><input type="text" name="mobile" value="{{ row[1] }}" readonly></td>
+                <td><input type="number" name="amount" value="{{ row[2] }}"></td>
+                <td><input type="text" name="location" value="{{ row[3] }}"></td>
+                <td>
+                    <button type="submit" class="update">Update</button>
+                    <a href="/delete/{{ row[1] }}" class="delete">Delete</a>
+                </td>
+            </form>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+</body>
+</html>
